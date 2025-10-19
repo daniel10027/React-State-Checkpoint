@@ -1,70 +1,53 @@
-# Getting Started with Create React App
+# React State Checkpoint (Class Component)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Exercice : créer un premier composant **class-based**, un **state** `person` et `shows`, un **toggle** d'affichage, et un **chronomètre** depuis le montage avec `setInterval`.
 
-## Available Scripts
+## Démarrage
 
-In the project directory, you can run:
+```bash
+npx create-react-app react-state-checkpoint
+cd react-state-checkpoint
+npm start
+````
 
-### `npm start`
+## Fichiers modifiés
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* `public/index.html` : base HTML minimale
+* `src/index.js` : point d'entrée React 18
+* `src/index.css` : styles globaux
+* `src/App.css` : styles de la carte / profil
+* `src/App.js` : **class component** avec `state`, toggle et timer
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+> Vous pouvez supprimer `App.test.js`, `logo.svg`, `reportWebVitals.js`, `setupTests.js` si inutilisés.
 
-### `npm test`
+## Ce qui est demandé (et implémenté)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+* [x] **Class-based** component (`App` étend `Component`)
+* [x] **State** avec :
 
-### `npm run build`
+    * `person = { fullName, bio, imgSrc, profession }`
+    * `shows` (booléen)
+    * `elapsedSeconds` (compteur)
+* [x] **Bouton** qui toggle `shows`
+* [x] **Affichage** du profil quand `shows === true`
+* [x] **Timer** depuis `componentDidMount` avec `setInterval`, nettoyage dans `componentWillUnmount`
+* [x] Formatage **hh:mm:ss** du temps écoulé
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Notes
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+* Le choix d'un **class component** est volontaire pour pratiquer les *lifecycle methods*.
+* `setInterval` est démarré dans `componentDidMount` puis nettoyé dans `componentWillUnmount`.
+* Le `setState` utilise la forme fonctionnelle `(prev) => ({ ... })` pour éviter les états obsolètes.
+* L'image de profil utilise une URL publique; vous pouvez remplacer `imgSrc` par un fichier local si besoin.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+````
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# 3) Lancement
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm start
+````
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Rendez-vous sur `http://localhost:3000`. Cliquez sur **Show Profile** pour afficher/masquer le profil. Le compteur en haut à droite affiche le **temps depuis le montage** du composant.# React-State-Checkpoint
