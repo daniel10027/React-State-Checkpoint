@@ -51,3 +51,4 @@ npm start
 ````
 
 Rendez-vous sur `http://localhost:3000`. Cliquez sur **Show Profile** pour afficher/masquer le profil. Le compteur en haut à droite affiche le **temps depuis le montage** du composant.# React-State-Checkpoint
+# React-State-Checkpoint
